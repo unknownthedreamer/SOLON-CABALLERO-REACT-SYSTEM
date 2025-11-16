@@ -1,0 +1,226 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+* {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.Landingpage {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* 🌄 Background Section */
+.Landingpage_header {
+  height: 100vh;
+  background:
+    linear-gradient(135deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.5) 100%),
+    url('https://www.panaynews.net/wp-content/uploads/2021/03/cpsu.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* 🎓 CPSU Title (Top-Center) - Professional Design */
+.cpsu-title {
+  position: absolute;
+  top: clamp(2rem, 8vw, 6rem);
+  left: 50%;
+  transform: translateX(-50%);
+  color: #ffffff;
+  font-weight: 800;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  font-size: clamp(1.5rem, 7vw, 4.5rem);
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3);
+  z-index: 3;
+  margin: 0;
+  line-height: 1.2;
+}
+
+/* 🏫 CPSU Logo (Top-Left Corner) - Professional Styling */
+.Landingpage_header img {
+  position: absolute;
+  top: clamp(1.5rem, 4vw, 2.5rem);
+  left: clamp(1.5rem, 4vw, 2.5rem);
+  width: clamp(5rem, 8vw, 10rem);
+  height: auto;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s ease, filter 0.3s ease;
+  z-index: 3;
+}
+
+.Landingpage_header img:hover {
+  transform: scale(1.05);
+  filter: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.4));
+}
+
+/* 🖋️ Center Text - Professional Design */
+.Landingpage_header p {
+  color: #ffffff;
+  font-size: clamp(2.5rem, 6vw, 7rem);
+  font-weight: 600;
+  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.4);
+  letter-spacing: 3px;
+  position: relative;
+  line-height: 1.2;
+  margin: 3rem 0 4rem 0;
+  z-index: 3;
+  max-width: 90%;
+  text-align: center;
+}
+
+/* Professional Button Design */
+.primary-button {
+  height: 56px;
+  min-width: 180px;
+  padding: 0 2.5rem;
+  border-radius: 8px;
+  border: 2px solid #ffffff;
+  cursor: pointer;
+  background-color: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-transform: uppercase;
+  font-size: clamp(0.875rem, 1.8vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 2.5px;
+  color: #ffffff;
+  margin-top: 2rem;
+  position: relative;
+  overflow: hidden;
+  z-index: 3;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.primary-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.5s ease;
+}
+
+.primary-button:hover::before {
+  left: 100%;
+}
+
+.primary-button:hover {
+  background-color: #ffffff;
+  color: #000000;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 0 4px 12px rgba(255, 255, 255, 0.1);
+  border-color: #ffffff;
+}
+
+.primary-button:active {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.button-borders {
+  margin-top: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ========================================== */
+/* 📱 RESPONSIVENESS */
+/* ========================================== */
+
+/* Phones */
+@media (max-width: 480px) {
+  .Landingpage_header {
+    padding: 1.5rem;
+    background-attachment: scroll;
+  }
+  
+  .cpsu-title {
+    top: clamp(1rem, 5vw, 2rem);
+    letter-spacing: 2px;
+  }
+  
+  .Landingpage_header img {
+    top: 1rem;
+    left: 1rem;
+    width: clamp(4rem, 10vw, 6rem);
+  }
+  
+  .Landingpage_header p {
+    font-size: clamp(1.8rem, 8vw, 2.5rem);
+    margin: 2rem 0 3rem 0;
+    letter-spacing: 2px;
+  }
+  
+  .primary-button {
+    min-width: 160px;
+    height: 48px;
+    padding: 0 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    margin-top: 1.5rem;
+  }
+}
+
+/* Tablets */
+@media (min-width: 481px) and (max-width: 1024px) {
+  .Landingpage_header {
+    background-attachment: scroll;
+  }
+  
+  .Landingpage_header p {
+    font-size: clamp(3rem, 7vw, 4.5rem);
+    margin: 2.5rem 0 3.5rem 0;
+  }
+  
+  .primary-button {
+    min-width: 170px;
+    margin-top: 1.75rem;
+  }
+}
+
+/* Desktops */
+@media (min-width: 1025px) {
+  .Landingpage_header p {
+    font-size: clamp(5rem, 8vw, 7rem);
+    margin: 3rem 0 4rem 0;
+  }
+  
+  .primary-button {
+    min-width: 200px;
+    padding: 0 3rem;
+  }
+}
+
+/* Large Screens */
+@media (min-width: 1440px) {
+  .Landingpage_header {
+    padding: 3rem;
+  }
+  
+  .cpsu-title {
+    font-size: 5rem;
+    letter-spacing: 5px;
+  }
+  
+  .Landingpage_header p {
+    font-size: 7.5rem;
+    letter-spacing: 4px;
+  }
+}

@@ -1,0 +1,483 @@
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: 
+  linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.3) 100%),
+  url('https://www.panaynews.net/wp-content/uploads/2021/03/cpsu.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.register {
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    display: flex;
+    font-weight: 700;
+    font-size: 2.5rem;
+    justify-content: center;
+    margin-bottom: 2rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45rem;
+    min-height: 50rem;
+    max-height: 80vh;
+    flex-direction: column;
+    gap: 20px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border-radius: 12px;
+    padding: 2rem;
+    overflow-y: auto;
+  }
+  
+  .inputBox {
+    position: relative;
+    width: 300px;
+    margin-bottom: 1.5rem;
+  }
+  
+  .inputBox input {
+    width: 100%;
+    padding: 15px 20px;
+    outline: none;
+    border: none;
+    color: #000;
+    font-size: 1.1em;
+    background: transparent;
+    border-left: 3px solid #000;
+    border-bottom: 3px solid #000;
+    transition: all 0.3s ease;
+    border-bottom-left-radius: 8px;
+    font-weight: 500;
+  }
+  
+  .inputBox span {
+    margin-top: 5px;
+    position: absolute;
+    left: 0;
+    transform: translateY(-4px);
+    margin-left: 15px;
+    padding: 8px 12px;
+    pointer-events: none;
+    font-size: 14px;
+    color: #000;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+    letter-spacing: 2px;
+    border-radius: 8px;
+    font-weight: 600;
+  }
+  
+  .inputBox input:valid~span,
+  .inputBox input:focus~span {
+    transform: translateX(120px) translateY(-20px);
+    font-size: 0.9em;
+    padding: 9px 12px;
+    background: #000;
+    letter-spacing: 1px;
+    color: #fff;
+    border: 2px solid #000;
+    font-weight: 600;
+  }
+
+  .inputBox select~span {
+    transform: translateX(120px) translateY(-20px);
+    font-size: 0.9em;
+    padding: 9px 12px;
+    background: #000;
+    letter-spacing: 1px;
+    color: #fff;
+    border: 2px solid #000;
+    font-weight: 600;
+  }
+
+  .inputBox select:valid~span,
+  .inputBox select:focus~span {
+    transform: translateX(120px) translateY(-20px);
+    font-size: 0.9em;
+    padding: 9px 12px;
+    background: #000;
+    letter-spacing: 1px;
+    color: #fff;
+    border: 2px solid #000;
+    font-weight: 600;
+  }
+  
+  .inputBox input:valid,
+  .inputBox input:focus {
+    border: 3px solid #000;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+  
+  .enter {
+    height: 50px;
+    width: 120px;
+    border-radius: 8px;
+    border: 3px solid #000;
+    cursor: pointer;
+    background-color: transparent;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    margin-bottom: 1em;
+    color: #000;
+  }
+  
+  .enter:hover {
+    background-color: #000;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .switch-text {
+    color: #000;
+    font-size: 14px;
+    text-align: center;
+    margin-top: 1rem;
+  }
+
+  .login-link {
+    color: #000;
+    text-decoration: underline;
+    font-weight: 600;
+    transition: color 0.3s ease;
+  }
+
+  .login-link:hover {
+    color: #333;
+  }
+
+  /* Multi-step form styles */
+  .step-info {
+    color: #000;
+    font-size: 16px;
+    text-align: center;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+
+  .step-progress {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-bottom: 2rem;
+    gap: 1rem;
+    position: relative;
+  }
+
+  .step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+    animation: slideInUp 0.6s ease forwards;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  .step-item:nth-child(1) { animation-delay: 0.1s; }
+  .step-item:nth-child(2) { animation-delay: 0.2s; }
+  .step-item:nth-child(3) { animation-delay: 0.3s; }
+  .step-item:nth-child(4) { animation-delay: 0.4s; }
+
+  .step-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 14px;
+    margin-bottom: 0.5rem;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .step-circle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    transition: left 0.5s ease;
+  }
+
+  .step-item.pending .step-circle {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(0, 0, 0, 0.3);
+    color: #000;
+    transform: scale(1);
+  }
+
+  .step-item.active .step-circle {
+    background: #000;
+    border: 2px solid #000;
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    animation: pulse 2s infinite;
+  }
+
+  .step-item.active .step-circle::before {
+    left: 100%;
+  }
+
+  .step-item.completed .step-circle {
+    background: #000;
+    border: 2px solid #000;
+    color: white;
+    transform: scale(1);
+    animation: checkmark 0.6s ease forwards;
+  }
+
+  .step-title {
+    font-size: 12px;
+    text-align: center;
+    color: #000;
+    font-weight: 500;
+    max-width: 80px;
+  }
+
+  .form-section h3 {
+    color: #000;
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .form-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 1rem;
+  }
+
+  .form-row .inputBox {
+    width: 100%;
+    margin-bottom: 0;
+  }
+
+  .error-message {
+    color: #ff0000;
+    font-size: 12px;
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  .general-error {
+    background: rgba(255, 0, 0, 0.1);
+    border: 1px solid #ff0000;
+    color: #ff0000;
+    padding: 0.75rem;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 14px;
+  }
+
+  .form-navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2rem;
+    gap: 1rem;
+  }
+
+  .nav-button {
+    padding: 12px 24px;
+    border: 2px solid #000;
+    background: transparent;
+    color: #000;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .nav-button:hover {
+    background: #000;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  }
+
+  .nav-button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .prev-button {
+    margin-right: auto;
+  }
+
+  .next-button, .register-button {
+    margin-left: auto;
+  }
+
+  .register-button {
+    background: #000;
+    color: white;
+  }
+
+  .register-button:hover {
+    background: #333;
+  }
+
+  /* Select dropdown styling */
+  .inputBox select {
+    width: 100%;
+    padding: 15px 20px;
+    outline: none;
+    border: none;
+    color: #000;
+    font-size: 1.1em;
+    background: transparent;
+    border-left: 3px solid #000;
+    border-bottom: 3px solid #000;
+    transition: all 0.3s ease;
+    border-bottom-left-radius: 8px;
+    font-weight: 500;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 16px;
+    padding-right: 40px;
+  }
+
+  .inputBox select:valid,
+  .inputBox select:focus {
+    border: 3px solid #000;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Responsive design for multi-step form */
+  @media (max-width: 768px) {
+    .card {
+      width: 90%;
+      padding: 1.5rem;
+    }
+
+    .inputBox {
+      width: 100%;
+    }
+
+    .step-progress {
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .step-title {
+      font-size: 10px;
+      max-width: 60px;
+    }
+
+    .step-circle {
+      width: 32px;
+      height: 32px;
+      font-size: 12px;
+    }
+
+    .form-row {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-navigation {
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .nav-button {
+      width: 100%;
+      margin: 0;
+    }
+  }
+
+  /* Animations */
+  @keyframes slideInUp {
+    0% {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1.1);
+      box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    }
+    50% {
+      transform: scale(1.15);
+      box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+    }
+  }
+
+  @keyframes checkmark {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.2);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      left: -100%;
+    }
+    100% {
+      left: 100%;
+    }
+  }
+
+  /* Form section animations */
+  .form-section {
+    animation: fadeIn 0.5s ease forwards;
+  }
+
+  @keyframes fadeIn {
+    0% {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    100% {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
